@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // بريد المعلم الوحيد المسموح له بقراءة قائمة المشتركين
+    function isTeacher() {
+      return request.auth != null && request.auth.token.email == "azher.jhw@gmail.com";
+    }
+
+    function validStudent() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'cls', 'first', 'last'])
+        && d.name is string && d.name.size() >= 3 && d.name.size() <= 60
+        && d.cls is string && d.cls.size() <= 20
+        && d.first is string && d.first.size() <= 40
+        && d.last is string && d.last.size() <= 40;
+    }
+
+    match /students/{id} {
+      allow create, update: if validStudent();   // الطالب يسجّل اسمه فقط
+      allow read, delete: if isTeacher();         // القراءة والحذف للمعلم وحده
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

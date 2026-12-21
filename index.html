@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيزياء ١٢ مع أ. أزهر الجهوري</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3E3A8E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="فيزياء ١٢">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5fb,#14132a);--card:light-dark(#fff,#1e1c3a);--ink:light-dark(#1a1a1a,#ecebf6);--mut:light-dark(#5b5a6e,#aeacc8);
+--pur:#3E3A8E;--pur2:light-dark(#3E3A8E,#9d98f0);--mar:#9B2335;--red:light-dark(#C0392B,#ff7b6b);
+--goal:light-dark(#E9E9F1,#28264a);--ex:light-dark(#ECEBE6,#26253a);--exm:light-dark(#FBEFF4,#33203a);--note:light-dark(#FFF5CC,#3a3420);--key:light-dark(#FBE3CF,#3d2b22);
+--gold:#D4A017;--cream:light-dark(#FFF8E1,#2f2a18);--line:light-dark(#dcdbe8,#34325a);
+--easy:#1e8e5a;--mid:#c77d00;--hard:#C0392B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.85 "Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;line-height:1.35;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.08em}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.hidden{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--pur);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Kufi Arabic";font-weight:700;font-size:17px;color:#fff;text-decoration:none}
+.brand i{color:var(--gold);font-size:22px}
+.top .sp{flex:1}
+.who{display:flex;align-items:center;gap:8px;font-size:15px}
+.who b{color:#ffe7a3}
+.tbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 12px;min-height:40px}
+.tbtn:hover{background:rgba(255,255,255,.22)}
+
+/* login */
+.hero{background:linear-gradient(160deg,#2c2970 0%,#3E3A8E 55%,#5a2a5e 100%);color:#fff;min-height:calc(100vh - 60px);display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:34px;align-items:center;padding-block:40px}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.2}
+.hero h1 span{color:#ffd76a}
+.hero p.lead{font-size:18px;opacity:.92;margin:14px 0 22px}
+.login{background:var(--card);color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.25);max-width:460px}
+.login h2{font-size:21px;color:var(--pur2);margin-bottom:6px}
+.login label{display:block;font-weight:600;margin:14px 0 6px}
+.login input,.login select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.login input:focus,.login select:focus{border-color:var(--pur2);outline:none}
+.go{margin-top:18px;width:100%;background:var(--mar);color:#fff;border:0;border-radius:12px;padding:13px;font-family:"Noto Kufi Arabic";font-weight:700;font-size:17px;min-height:50px}
+.go:hover{filter:brightness(1.08)}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:6px}
+.small{font-size:13.5px;color:var(--mut)}
+.feats{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.feats span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:30px;font-size:14px}
+.feats i{color:#ffd76a;margin-inline-end:6px}
+.earth svg{width:100%;height:auto;display:block;max-height:440px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.earth{order:-1;max-width:340px;margin:0 auto}.login{max-width:none}}
+
+/* units */
+.greet{background:var(--pur);color:#fff;padding:28px 0 70px}
+.greet h1{font-size:clamp(26px,3.6vw,38px)}
+.greet p{opacity:.9;margin:6px 0 0}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;margin-top:-48px;padding-bottom:40px}
+.ucard{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;text-align:start;color:inherit;box-shadow:0 6px 20px rgba(30,25,80,.07);transition:transform .15s}
+button.ucard:hover{transform:translateY(-3px);border-color:var(--pur2)}
+.ucard .uh{display:flex;align-items:center;gap:14px}
+.uic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:25px;color:#fff;flex:none}
+.ucard h3{font-size:19px}
+.ucard .un{font-size:13.5px;color:var(--mut);font-weight:600}
+.quote{background:var(--cream);border:2px solid var(--gold);border-radius:14px;padding:10px 14px;color:light-dark(#9B2335,#ffb3c0);font-weight:700;font-size:15px;line-height:1.8}
+.quote i{color:var(--gold);margin-inline-end:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px}
+.b-open{background:#e3f5ea;color:#17784a}.b-soon{background:var(--goal);color:var(--mut)}
+.ucard.locked h3{color:var(--mut)}
+.ufoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.ufoot .go2{color:var(--mar);font-weight:700;font-family:"Noto Kufi Arabic"}
+.sem{font-family:"Noto Kufi Arabic";font-size:18px;color:var(--pur2);margin:6px 0 14px}
+
+/* unit page */
+.uhead{background:var(--pur);color:#fff;padding:22px 0 26px}
+.crumb{display:flex;gap:8px;align-items:center;font-size:14px;opacity:.9;flex-wrap:wrap}
+.crumb button{background:none;border:0;color:#ffe7a3;padding:0;text-decoration:underline;min-height:32px}
+.uhead h1{font-size:clamp(26px,3.6vw,40px);margin-top:6px}
+.uhead h1 small{display:block;font-family:Calibri,"Segoe UI",sans-serif;font-size:16px;font-weight:400;opacity:.8;direction:ltr;text-align:right}
+.uhead .quote{margin-top:16px;max-width:860px}
+.lessons{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.lchip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:8px 16px;min-height:44px;font-weight:600}
+.lchip.on{background:var(--mar);border-color:var(--mar);color:#fff}
+.lchip[disabled]{opacity:.55;cursor:not-allowed}
+.lchip small{font-weight:400;margin-inline-start:4px}
+.ltitle{font-size:clamp(22px,3vw,30px);color:var(--pur2);margin:18px 0 4px}
+.icons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+.icon{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);font-weight:700;font-size:14.5px;min-height:104px;justify-content:center;text-align:center}
+.icon i{font-size:26px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.icon:hover{border-color:var(--pur2);transform:translateY(-2px)}
+.icon .cnt{font-size:12px;color:var(--mut);font-weight:600}
+@media(max-width:900px){.icons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sec{margin:34px 0}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sh i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:20px;flex:none}
+.sh h2{font-size:23px}
+.sh .sub{color:var(--mut);font-size:14px}
+.box{border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.goal{background:var(--goal)}
+.goal h4{color:var(--pur2);font-size:16px;margin-bottom:2px}
+.goal ul{margin:4px 0 0;padding-inline-start:22px}
+.goal li::marker{color:var(--mar)}
+.code{font-weight:700;color:var(--mar);margin-inline-end:6px}
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.def{background:var(--card);border:1.5px solid var(--mar);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.def .dh{background:var(--mar);color:#fff;padding:9px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.def .dh h3{font-size:16.5px}
+.def .dh span{font-family:Calibri,"Segoe UI",sans-serif;direction:ltr;font-size:14px;opacity:.9}
+.def .db{padding:12px 14px;flex:1}
+.def svg{display:block;margin:8px auto 0;max-width:220px;width:100%;height:auto}
+.note{background:var(--note);border-inline-start:5px solid var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0}
+.note b{color:light-dark(#7a5a00,#ffd76a)}
+.law{background:var(--key);border-radius:16px;padding:16px 18px;margin-bottom:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center}
+.law h3{font-size:18px;color:var(--mar);margin-bottom:6px}
+.law .eq{font-size:1.35em;text-align:center;background:var(--card);border-radius:12px;padding:14px 8px}
+.law table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:14.5px}
+.law th{background:var(--pur);color:#fff;font-weight:600;padding:6px 8px}
+.law td{border-top:1px solid var(--line);padding:6px 8px;text-align:center}
+@media(max-width:760px){.law{grid-template-columns:1fr}}
+.rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.rel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.rel b{display:block;color:var(--pur2);margin-bottom:6px;font-family:"Noto Kufi Arabic";font-size:15px}
+.example{background:var(--exm);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.example h3{color:var(--mar);font-size:18px;margin-bottom:6px}
+.sol{border-top:2px dashed light-dark(#d8b5c4,#5a3a50);margin-top:10px;padding-top:10px}
+.sol .lab{color:var(--pur2);font-weight:700}
+.gv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.gv>div{background:var(--card);border-radius:10px;padding:8px 12px}
+@media(max-width:600px){.gv{grid-template-columns:1fr}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fchip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:6px 14px;min-height:42px;font-weight:600}
+.fchip.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.exlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:14px}
+.exc{background:var(--ex);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column}
+.exc .eh{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.exc h3{color:var(--red);font-size:17px}
+.lvl{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:20px;color:#fff;display:inline-flex;gap:5px;align-items:center}
+.l1{background:var(--easy)}.l2{background:var(--mid)}.l3{background:var(--hard)}
+.tag{font-size:12.5px;color:var(--mut);font-weight:600}
+.opts{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.opts li{background:var(--card);border-radius:10px;padding:6px 10px;border:1.5px solid transparent}
+.opts li.ok{border-color:var(--easy);background:light-dark(#e3f5ea,#183a2b)}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.show{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--pur);color:#fff;border:0;border-radius:12px;padding:8px 16px;min-height:44px;font-weight:700;margin-top:12px}
+.show.open{background:var(--mar)}
+.ans{background:var(--card);border-radius:12px;padding:12px 14px;margin-top:10px;border-inline-start:5px solid var(--easy)}
+.ans .lab{color:var(--easy);font-weight:700}
+.minis{display:grid;gap:18px}
+.mq{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.mq .mh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--goal)}
+.mq .mh b{color:var(--pur2);font-family:"Noto Kufi Arabic"}
+.src{color:var(--red);text-decoration:underline;font-weight:700;font-size:14px}
+.mq .mb{padding:14px 16px}
+.scan{background:#fff;border-radius:10px;padding:8px;border:1px solid var(--line)}
+.scan img{display:block;width:100%;max-width:820px;height:auto;margin:0 auto}
+.part{font-size:14px;color:var(--mut);margin-top:8px}
+.part b{color:var(--mar)}
+.mq .ans{border-color:var(--gold)}
+.mq .ans .lab{color:light-dark(#7a5a00,#ffd76a)}
+.progress{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}
+.bar{flex:1;height:10px;background:var(--goal);border-radius:10px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--mar));width:0;transition:width .3s}
+.foot{background:var(--pur);color:#fff;padding:22px 0;margin-top:40px;font-size:14.5px}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.foot button{background:none;border:0;color:#ffe7a3;text-decoration:underline;min-height:40px}
+.fx{color:var(--mut);font-size:13px;margin-top:4px}
+
+/* teacher */
+.tstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:40px;font-family:"Noto Kufi Arabic";color:var(--mar);line-height:1.2}
+.ttable{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+.ttable th{background:var(--pur);color:#fff;padding:9px;text-align:start;font-weight:600}
+.ttable td{padding:9px;border-top:1px solid var(--line)}
+.tsearch{width:100%;max-width:360px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:46px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#units"><i class="fa-solid fa-atom"></i> فيزياء ١٢ | أ. أزهر الجهوري</a>
+    <span class="sp"></span>
+    <div class="who hidden" id="who"><i class="fa-solid fa-user-graduate"></i> <span>أهلًا،</span> <b id="whoName"></b>
+      <button class="tbtn" id="logout" type="button" title="تغيير الاسم"><i class="fa-solid fa-right-from-bracket"></i></button></div>
+  </div>
+</header>
+
+<!-- LOGIN -->
+<section id="vLogin" class="hero hidden">
+  <div class="wrap">
+    <div>
+      <h1>الفيزياء أوضح…<br><span>وحدة بعد وحدة</span></h1>
+      <p class="lead">تعاريف وقوانين مرتبة، وتمارين متدرجة الصعوبة، وأسئلة الاختبارات الوزارية مع نماذج إجاباتها، وفق المنهج العُماني للصف الثاني عشر.</p>
+      <div class="feats">
+        <span><i class="fa-solid fa-book-open"></i>التعاريف</span>
+        <span><i class="fa-solid fa-square-root-variable"></i>القوانين</span>
+        <span><i class="fa-solid fa-layer-group"></i>تمارين متدرجة</span>
+        <span><i class="fa-solid fa-file-signature"></i>أسئلة وزارية</span>
+      </div>
+      <form class="login" id="loginForm" style="margin-top:26px" novalidate>
+        <h2><i class="fa-solid fa-door-open"></i> ادخل إلى الوحدات</h2>
+        <div class="small">اكتب اسمك كما تريد أن يظهر، ثم اختر صفك.</div>
+        <label for="inName">الاسم الثلاثي</label>
+        <input id="inName" name="studentName" autocomplete="name" placeholder="مثال: محمد بن سالم الهنائي" maxlength="60">
+        <label for="inCls">الصف</label>
+        <select id="inCls" name="cls">
+          <option value="">اختر صفك</option>
+          <option>١٢/١</option><option>١٢/٢</option><option>١٢/٣</option><option>١٢/٤</option><option>١٢/٥</option><option>١٢/٦</option><option>أخرى</option>
+        </select>
+        <div class="err" id="err" role="alert"></div>
+        <button class="go" type="submit">ابدأ الآن <i class="fa-solid fa-arrow-left"></i></button>
+      </form>
+    </div>
+    <div class="earth" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="eg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#4fa3e8"/><stop offset="1" stop-color="#1b4f8f"/></radialGradient>
+          <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd76a"/></marker>
+        </defs>
+        <g stroke="#ffd76a" stroke-width="2.4" opacity=".95" id="flines"></g>
+        <circle cx="200" cy="200" r="86" fill="url(#eg)"/>
+        <path d="M150 160c18-14 40-10 52 4s-6 30 8 40 30-2 34 16-20 30-40 26-36-24-46-40-20-34-8-46z" fill="#3fa65a" opacity=".9"/>
+        <path d="M232 140c14-4 30 6 34 20s-10 12-22 8-24-24-12-28z" fill="#3fa65a" opacity=".9"/>
+        <circle cx="200" cy="200" r="5" fill="#C0392B"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 8"/>
+        <g transform="translate(330 120) rotate(35)"><rect x="-8" y="-6" width="16" height="12" rx="2" fill="#ddd"/><rect x="-30" y="-4" width="18" height="8" fill="#5a9bd6"/><rect x="12" y="-4" width="18" height="8" fill="#5a9bd6"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- UNITS -->
+<section id="vUnits" class="hidden">
+  <div class="greet"><div class="wrap">
+    <h1 id="greetT">أهلًا بك</h1>
+    <p>اختر الوحدة التي تريد مراجعتها. كل وحدة فيها التعاريف والقوانين والتمارين والأسئلة الوزارية.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="units" id="unitGrid"></div>
+  </div>
+</section>
+
+<!-- UNIT -->
+<section id="vUnit" class="hidden">
+  <div class="uhead"><div class="wrap">
+    <div class="crumb"><button type="button" id="backUnits"><i class="fa-solid fa-arrow-right"></i> الوحدات</button><span>/</span><span id="crumbU"></span></div>
+    <h1 id="uTitle"></h1>
+    <div class="quote" id="uQuote"></div>
+  </div></div>
+  <div class="wrap" id="unitBody"></div>
+</section>
+
+<!-- TEACHER -->
+<section id="vTeacher" class="hidden">
+  <div class="uhead"><div class="wrap">
+    <div class="crumb"><button type="button" id="backUnits2"><i class="fa-solid fa-arrow-right"></i> الوحدات</button></div>
+    <h1><i class="fa-solid fa-chalkboard-user"></i> لوحة المعلم</h1>
+    <p style="opacity:.9;margin:6px 0 0">عدد المشتركين وأسماؤهم. تظهر هذه البيانات لك وحدك بصفتك مالك الموقع.</p>
+  </div></div>
+  <div class="wrap">
+    <div id="tBody"><p class="small" style="margin-top:20px">جارٍ تحميل البيانات…</p></div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">
+  <div>إعداد الأستاذ: أزهر الجهوري — فيزياء الصف الثاني عشر، المنهج العُماني<div class="fx" style="color:#cfcdf0">للتواصل والاستفسار: <span class="ltr">98806782</span></div></div>
+  <button type="button" id="toTeacher"><i class="fa-solid fa-lock"></i> لوحة المعلم</button>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+/* ===================== DATA ===================== */
+const UNITS=[
+ {n:1,sem:1,t:'مجالات الجاذبية',en:'Gravitational fields',ic:'fa-earth-asia',c:'#3E3A8E',open:true,
+  q:'كما تشدّ الجاذبيةُ الأجرامَ إلى مداراتها، فلتشدّك طموحاتك إلى القمة؛ فلا شيء يُفلت من مجال الإصرار.'},
+ {n:2,sem:1,t:'المجالات الكهربائية وقانون كولوم',en:'Electric fields',ic:'fa-bolt',c:'#9B2335',
+  q:'الشحنات المختلفة تتجاذب… فاجذب النجاح إليك بالجدّ والمثابرة.'},
+ {n:3,sem:1,t:'الدوائر الكهربائية',en:'Electric circuits',ic:'fa-plug-circle-bolt',c:'#1e7d8c',
+  q:'التيار لا يسري في دائرة مفتوحة؛ فأغلق دائرة التسويف، ودع طاقتك تتدفق.'},
+ {n:4,sem:1,t:'المكثفات',en:'Capacitance',ic:'fa-car-battery',c:'#c77d00',
+  q:'كالمكثف، اختزن معرفتك اليوم لتُفرغها إبداعًا يوم الاختبار.'},
+ {n:5,sem:1,t:'المغناطيسية والحث',en:'Magnetism and induction',ic:'fa-magnet',c:'#5a2a5e',
+  q:'التغيّر يولّد التيار؛ فلا تخشَ التغيير، فهو طاقتك نحو التميّز.'}
+];
+
+const L1={
+ title:'الدرس الأول: تمثيل مجال الجاذبية وقانون نيوتن للجاذبية',
+ goals:[
+  {c:'1-1',g:'يذكر أن مجال الجاذبية هو مثال على مجال القوة، ويعرّف شدة مجال الجاذبية على أنها القوة لكل وحدة كتلة.',s:['يعرّف مصطلح مجال الجاذبية.']},
+  {c:'1-2',g:'يمثّل مجال الجاذبية باستخدام خطوط المجال.',s:['يصف دلالات مخططات خطوط المجال من حيث اتجاه الأسهم وتقارب الخطوط.','يستخدم مخططات خطوط المجال لتمثيل مجالات الجاذبية المختلفة في الشدة والشكل.']},
+  {c:'1-3',g:'يذكر أنه بالنسبة إلى نقطة خارج كرة منتظمة يمكن اعتبار كتلة الكرة كتلة نقطية في مركزها.',s:['يعرّف مصطلح مركز الكتلة.','يذكر كيف يمكن تطبيق قانون نيوتن للجاذبية على الكتل الكروية المنتظمة.']},
+  {c:'1-4',g:String.raw`يذكر نص قانون نيوتن للجاذبية ويستخدم المعادلة \(F=\dfrac{Gm_1m_2}{r^2}\)`,s:['يذكر نص قانون نيوتن للجاذبية.','يذكر العلاقات التناسبية بين القوة وحاصل ضرب الكتلتين، وبين القوة والبعد بين مركزي الجسمين.','يستخدم معادلة قانون نيوتن للجاذبية في عمليات حسابية، ويعيد ترتيب المعادلة حسب الحاجة.']}
+ ],
+ defs:[
+  {t:'مجال الجاذبية',en:'Gravitational field',d:'منطقة من الفضاء تتأثر فيها كتلة ما بقوة الجاذبية.'},
+  {t:'خطوط مجال الجاذبية',en:'Gravitational field lines',d:'خطوط تمثّل مجال الجاذبية: تشير أسهمها إلى اتجاه قوة الجاذبية المؤثرة على كتلة موضوعة في المجال، ويدل تقاربها على شدة المجال؛ فكلما تقاربت كان المجال أقوى، وكلما تباعدت كان أضعف.',fig:'radial'},
+  {t:'مجال الجاذبية المنتظم',en:'Uniform field',d:'مجال تكون شدته متساوية تقريبًا عند جميع نقاطه، ويُمثَّل بخطوط مستقيمة متوازية تفصل بينها مسافات متساوية، مثل مجال الجاذبية الأرضية ضمن مقياس مبنى أو غرفة صف.',fig:'uniform'},
+  {t:'مجال الجاذبية الشعاعي',en:'Radial field',d:'مجال تتجه خطوطه نحو مركز الكتلة وتتباعد كلما ابتعدنا عنه، فتقل شدته بزيادة البعد، مثل مجال الأرض في النطاقات الواسعة ومجال الكتلة النقطية.'},
+  {t:'مركز الكتلة',en:'Centre of mass',d:'النقطة التي يمكننا اعتبار إجمالي كتلة الجسم مركّزًا فيها.'},
+  {t:'الكتلة النقطية',en:'Point mass',d:'نموذج مبسّط نعامل فيه الجسم كأن كتلته كلها مركّزة في نقطة واحدة؛ فالكرة المنتظمة تُعامل بالنسبة إلى نقطة خارجها ككتلة نقطية في مركزها.'},
+  {t:'قانون نيوتن للجاذبية',en:"Newton's law of gravitation",d:'أي كتلتين نقطيتين تجذب كلٌّ منهما الأخرى بقوة تتناسب طرديًا مع حاصل ضرب كتلتيهما، وعكسيًا مع مربع المسافة بينهما.'},
+  {t:'ثابت الجذب العام',en:'Gravitational constant (G)',d:String.raw`ثابت التناسب في قانون نيوتن للجاذبية، قيمته ثابتة في أي مكان في الكون: \(G=6.67\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}\)`}
+ ],
+ examples:[
+  {t:'مثال (١): قوة جذب الأرض لقمر صناعي',
+   q:String.raw`قمر صناعي كتلته \(1000\ \text{kg}\) يدور حول الأرض على بُعد \(7.0\times10^{6}\ \text{m}\) من مركزها. احسب قوة الجاذبية المتبادلة بينهما، علمًا بأن كتلة الأرض \(6.0\times10^{24}\ \text{kg}\).`,
+   given:String.raw`\(M=6.0\times10^{24}\ \text{kg}\)، \(m=1000\ \text{kg}\)، \(r=7.0\times10^{6}\ \text{m}\)`,
+   req:String.raw`القوة \(F\)`,
+   sol:String.raw`\[F=\frac{GMm}{r^2}=\frac{6.67\times10^{-11}\times6.0\times10^{24}\times1000}{(7.0\times10^{6})^2}\]
+   \[F\approx8.2\times10^{3}\ \text{N}\]`,
+   tip:'المسافة r تُقاس دائمًا من مركز الأرض (مركز الكتلة) وليس من سطحها.'},
+  {t:'مثال (٢): مسألة نسبة وتناسب',
+   q:String.raw`جسمان كتلتاهما \(m_1\) و\(m_2\) يتجاذبان بقوة \(F_1\). إذا ضوعفت كتلة أحدهما مرتين، وأصبحت المسافة بين مركزيهما ثلاثة أمثال ما كانت عليه، فكم تصبح القوة \(F_2\) بدلالة \(F_1\)؟`,
+   given:String.raw`\(m_1'=2m_1\)، \(m_2'=m_2\)، \(r_2=3r_1\)`,
+   req:String.raw`\(F_2\) بدلالة \(F_1\)`,
+   sol:String.raw`\[\frac{F_2}{F_1}=\frac{m_1'm_2'}{m_1m_2}\times\left(\frac{r_1}{r_2}\right)^2=2\times\left(\frac{1}{3}\right)^2=\frac{2}{9}\]
+   \[F_2=\frac{2}{9}F_1\]`,
+   tip:'في مسائل النسبة لا نحتاج إلى قيمة G؛ لأنها تُختصر من البسط والمقام.'},
+  {t:'مثال (٣): إعادة ترتيب المعادلة لإيجاد المسافة',
+   q:String.raw`طالبان كتلة كلٍّ منهما \(50\ \text{kg}\)، وقوة التجاذب بينهما \(1.0\times10^{-7}\ \text{N}\). احسب المسافة بين مركزيهما (اعتبر كلًّا منهما كتلة نقطية).`,
+   given:String.raw`\(m_1=m_2=50\ \text{kg}\)، \(F=1.0\times10^{-7}\ \text{N}\)`,
+   req:String.raw`المسافة \(r\)`,
+   sol:String.raw`\[r=\sqrt{\frac{Gm_1m_2}{F}}=\sqrt{\frac{6.67\times10^{-11}\times50\times50}{1.0\times10^{-7}}}\]
+   \[r\approx1.3\ \text{m}\]`,
+   tip:'قوة الجاذبية بين الأجسام العادية صغيرة جدًّا؛ لذلك لا نشعر بها في حياتنا اليومية.'}
+ ],
+ ex:[
+  {l:1,q:'عرّف مجال الجاذبية.',a:'منطقة من الفضاء تتأثر فيها كتلة ما بقوة الجاذبية.'},
+  {l:1,q:'ماذا يدل عليه تقارب خطوط مجال الجاذبية في منطقة ما؟',o:['أن المجال أضعف','أن المجال أقوى','أن المجال منتظم','أن المجال ينعدم'],k:1,a:'كلما تقاربت خطوط المجال كان مجال الجاذبية أقوى.'},
+  {l:1,q:'يوصف مجال الجاذبية الأرضية داخل غرفة الصف بأنه:',o:['شعاعي','منتظم','متغير الاتجاه','منعدم'],k:1,a:'منتظم؛ لأن أبعاد الغرفة صغيرة جدًّا مقارنة بنصف قطر الأرض، فتكون الخطوط متوازية تقريبًا وتفصل بينها مسافات متساوية.'},
+  {l:1,q:'علّل: تتجه أسهم خطوط مجال جاذبية الأرض نحو مركزها.',a:'لأن الأسهم تشير إلى اتجاه قوة الجاذبية المؤثرة على كتلة موضوعة في المجال، وقوة الجاذبية قوة تجاذب دائمًا نحو مركز كتلة الأرض.'},
+  {l:2,q:String.raw`كرتان كتلتاهما \(5.0\ \text{kg}\) و\(8.0\ \text{kg}\)، والمسافة بين مركزيهما \(0.40\ \text{m}\). احسب قوة الجاذبية المتبادلة بينهما.`,
+   a:String.raw`\[F=\frac{Gm_1m_2}{r^2}=\frac{6.67\times10^{-11}\times5.0\times8.0}{(0.40)^2}\approx1.7\times10^{-8}\ \text{N}\]`},
+  {l:2,q:String.raw`احسب قوة الجاذبية بين الأرض والقمر، علمًا بأن: كتلة الأرض \(6.0\times10^{24}\ \text{kg}\)، كتلة القمر \(7.4\times10^{22}\ \text{kg}\)، والمسافة بين مركزيهما \(3.84\times10^{8}\ \text{m}\).`,
+   a:String.raw`\[F=\frac{6.67\times10^{-11}\times6.0\times10^{24}\times7.4\times10^{22}}{(3.84\times10^{8})^2}\approx2.0\times10^{20}\ \text{N}\]`},
+  {l:2,q:String.raw`وزن رائد فضاء على سطح الأرض \(800\ \text{N}\). ما مقدار قوة جذب الأرض له عندما يكون على ارتفاع يساوي نصف قطر الأرض \(R\) فوق سطحها؟`,o:[String.raw`\(400\ \text{N}\)`,String.raw`\(200\ \text{N}\)`,String.raw`\(1600\ \text{N}\)`,String.raw`\(100\ \text{N}\)`],k:1,
+   a:String.raw`البعد عن المركز أصبح \(r=R+R=2R\)، والقوة تتناسب عكسيًا مع مربع البعد: \(F_2=\dfrac{800}{2^2}=200\ \text{N}\)`},
+  {l:2,q:String.raw`قوة التجاذب بين جسمين \(F\). إذا أصبحت كتلة أحدهما ثلاثة أمثال قيمتها، وضوعفت المسافة بين مركزيهما مرتين، فإن القوة تصبح:`,o:[String.raw`\(\tfrac{3}{2}F\)`,String.raw`\(\tfrac{3}{4}F\)`,String.raw`\(6F\)`,String.raw`\(\tfrac{3}{16}F\)`],k:1,
+   a:String.raw`\(\dfrac{F_2}{F}=3\times\left(\dfrac{1}{2}\right)^2=\dfrac{3}{4}\) إذن \(F_2=\dfrac{3}{4}F\)`},
+  {l:2,q:'فسّر: يمكن اعتبار الأرض كتلة نقطية عند حساب قوة جذبها لقمر صناعي يدور حولها.',a:'لأن الأرض كرة منتظمة تقريبًا، وبالنسبة إلى أي نقطة خارجها يمكن اعتبار كتلتها كلها مركّزة في مركزها (مركز الكتلة)، فنقيس المسافة r من مركز الأرض.'},
+  {l:3,q:String.raw`كرتان متماثلتان، المسافة بين مركزيهما \(0.50\ \text{m}\) وقوة التجاذب بينهما \(2.0\times10^{-9}\ \text{N}\). احسب كتلة كل كرة.`,
+   a:String.raw`\[F=\frac{Gm^2}{r^2}\Rightarrow m=\sqrt{\frac{Fr^2}{G}}=\sqrt{\frac{2.0\times10^{-9}\times(0.50)^2}{6.67\times10^{-11}}}\approx2.7\ \text{kg}\]`},
+  {l:3,q:String.raw`كتلة الأرض \(M\) وكتلة القمر \(\tfrac{M}{81}\)، والمسافة بين مركزيهما \(D=3.84\times10^{8}\ \text{m}\). أثبت أن النقطة التي تنعدم عندها محصلة قوتي الجاذبية على مركبة فضائية بينهما تقع على بُعد \(0.9D\) من مركز الأرض، ثم احسب هذا البُعد.`,
+   a:String.raw`عند تلك النقطة تتساوى القوتان: \[\frac{GMm}{x^2}=\frac{G\frac{M}{81}m}{(D-x)^2}\Rightarrow\frac{(D-x)^2}{x^2}=\frac{1}{81}\Rightarrow\frac{D-x}{x}=\frac{1}{9}\]
+   \[9D-9x=x\Rightarrow x=0.9D=0.9\times3.84\times10^{8}\approx3.46\times10^{8}\ \text{m}\]`},
+  {l:3,q:String.raw`رُسم منحنى بياني لقوة الجاذبية \(F\) بين جسمين متساويين في الكتلة على المحور الصادي، مقابل \(\tfrac{1}{r^2}\) على المحور السيني، فكان خطًّا مستقيمًا يمر بنقطة الأصل وميله \(1.0\times10^{-9}\ \text{N m}^2\). احسب كتلة كل جسم.`,
+   a:String.raw`الميل \(=\dfrac{F}{1/r^2}=Gm^2\) \[m=\sqrt{\frac{\text{الميل}}{G}}=\sqrt{\frac{1.0\times10^{-9}}{6.67\times10^{-11}}}\approx3.9\ \text{kg}\]`},
+  {l:3,q:'قال طالب: «تجذب الأرض التفاحة الساقطة بقوة أكبر بكثير من القوة التي تجذب بها التفاحة الأرض». ناقش صحة هذه العبارة.',
+   a:'العبارة غير صحيحة؛ فقوة الجاذبية متبادلة، والقوتان متساويتان في المقدار ومتعاكستان في الاتجاه (القانون الثالث لنيوتن)، ومقدارهما واحد هو \\(F=\\dfrac{GMm}{r^2}\\). لكن تسارع التفاحة كبير لأن كتلتها صغيرة، أما تسارع الأرض فصغير جدًّا لا يُلاحظ لأن كتلتها هائلة.'}
+ ],
+ mins:[
+  {img:'u1-q00',ans:'u1-a00',src:'الدور الأول ٢٠٢٣/٢٠٢٤',qn:'١',type:'اختيار من متعدد',l:1},
+  {img:'u1-q06',ans:'u1-a06',src:'الدور الثاني ٢٠٢٣/٢٠٢٤',qn:'١',type:'اختيار من متعدد',l:1},
+  {img:'u1-q23',ans:'u1-a23',src:'الدور الأول ٢٠٢٥/٢٠٢٦',qn:'١',type:'رسم + تعريف + استنتاج',l:1,part:'الجزئيتان (أ) و(ب) من هذا الدرس، والجزئية (ج) من درس شدة مجال الجاذبية.'},
+  {img:'u1-q28',ans:'u1-a28',src:'الدور الثاني ٢٠٢٥/٢٠٢٦',qn:'١',type:'ذكر + تحديد على الشكل + تعريف',l:1,part:'الجزئية (ب) من هذا الدرس، والجزئيتان (أ) و(ج) من درس شدة مجال الجاذبية.'},
+  {img:'u1-q15',ans:'u1-a15',src:'الدور الأول ٢٠٢٤/٢٠٢٥',qn:'٣',type:'نص قانون + حسابي',l:2},
+  {img:'u1-q10',ans:'u1-a10',src:'الدور الثاني ٢٠٢٣/٢٠٢٤',qn:'٥',type:'اختيار من متعدد (حسابي)',l:2},
+  {img:'u1-q14',ans:'u1-a14',src:'الدور الأول ٢٠٢٤/٢٠٢٥',qn:'٢',type:'اختيار من متعدد',l:2},
+  {img:'u1-q19',ans:'u1-a19',src:'الدور الثاني ٢٠٢٤/٢٠٢٥',qn:'٢',type:'اختيار من متعدد',l:2},
+  {img:'u1-q30',ans:'u1-a30',src:'الدور الثاني ٢٠٢٥/٢٠٢٦',qn:'٣',type:'إثبات رياضي',l:3}
+ ]
+};
+const LV={1:['سهل','l1','fa-seedling'],2:['متوسط','l2','fa-fire'],3:['صعب','l3','fa-mountain']};
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let me=store.get('phy12.student');
+let seen=new Set(store.get('phy12.seen')||[]);
+
+function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
+
+/* field lines on hero */
+{const g=$('flines');let s='';for(let i=0;i<16;i++){const a=i*Math.PI/8,x1=200+180*Math.cos(a),y1=200+180*Math.sin(a),x2=200+96*Math.cos(a),y2=200+96*Math.sin(a);s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" marker-end="url(#ah)"/>`}g.innerHTML=s}
+
+const FIG={
+ radial:`<svg viewBox="0 0 200 130" aria-label="مجال شعاعي"><defs><marker id="m1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9B2335"/></marker></defs><g stroke="#9B2335" stroke-width="2">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${(100+60*Math.cos(a)).toFixed(1)}" y1="${(65+60*Math.sin(a)).toFixed(1)}" x2="${(100+24*Math.cos(a)).toFixed(1)}" y2="${(65+24*Math.sin(a)).toFixed(1)}" marker-end="url(#m1)"/>`}).join('')}</g><circle cx="100" cy="65" r="18" fill="#3E3A8E"/><text x="100" y="70" fill="#fff" font-size="12" text-anchor="middle">M</text></svg>`,
+ uniform:`<svg viewBox="0 0 200 120" aria-label="مجال منتظم"><defs><marker id="m2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9B2335"/></marker></defs><path d="M60 62h80v40H60z" fill="#FBE3CF" stroke="#C0392B"/><path d="M52 64l48-30 48 30" fill="#e9a06b" stroke="#C0392B"/><g stroke="#9B2335" stroke-width="2">${[30,62,94,126,158].map(x=>`<line x1="${x+6}" y1="8" x2="${x+6}" y2="112" marker-end="url(#m2)"/>`).join('')}</g><line x1="10" y1="114" x2="190" y2="114" stroke="#888" stroke-width="2"/></svg>`
+};
+
+/* ===================== VIEWS ===================== */
+const views=['vLogin','vUnits','vUnit','vTeacher'];
+function show(v){views.forEach(x=>$(x).classList.toggle('hidden',x!==v));window.scrollTo(0,0)}
+function route(){
+ const h=location.hash.slice(1);
+ if(h==='teacher'){show('vTeacher');loadTeacher();return}
+ if(!me){$('who').classList.add('hidden');show('vLogin');return}
+ $('who').classList.remove('hidden');$('whoName').textContent=me.name.split(' ')[0];
+ if(h.startsWith('unit-')){const n=+h.slice(5),u=UNITS.find(x=>x.n===n);if(u&&u.open){renderUnit(u);show('vUnit');return}}
+ renderUnits();show('vUnits');
+}
+addEventListener('hashchange',route);
+
+function renderUnits(){
+ $('greetT').textContent=`أهلًا ${me.name.split(' ')[0]}، جاهز نبدأ؟`;
+ $('unitGrid').innerHTML=UNITS.map(u=>{
+  const tag=u.open?'button':'div';
+  return `<${tag} class="ucard${u.open?'':' locked'}" ${u.open?`type="button" data-u="${u.n}"`:''}>
+   <div class="uh"><span class="uic" style="background:${u.c}"><i class="fa-solid ${u.ic}"></i></span>
+   <div><div class="un">الوحدة ${['','الأولى','الثانية','الثالثة','الرابعة','الخامسة'][u.n]}</div><h3>${u.t}</h3></div></div>
+   <div class="quote"><i class="fa-solid fa-quote-right"></i>${u.q}</div>
+   <div class="ufoot">${u.open?'<span class="badge b-open"><i class="fa-solid fa-circle-check"></i> متاحة: الدرس الأول</span><span class="go2">ادخل <i class="fa-solid fa-arrow-left"></i></span>':'<span class="badge b-soon"><i class="fa-solid fa-hourglass-half"></i> قريبًا</span>'}</div>
+  </${tag}>`}).join('');
+}
+$('unitGrid').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)location.hash='unit-'+b.dataset.u});
+
+function exHTML(e,i){
+ const lv=LV[e.l];
+ const opts=e.o?`<ul class="opts">${e.o.map((o,j)=>`<li data-k="${j===e.k?1:0}">${'أبجد'[j]}) ${o}</li>`).join('')}</ul>`:'';
+ return `<article class="exc" data-l="${e.l}">
+  <div class="eh"><h3>تمرين (${AR(i+1)})</h3><span class="lvl ${lv[1]}"><i class="fa-solid ${lv[2]}"></i>${lv[0]}</span></div>
+  <div>${e.q}</div>${opts}
+  <div class="ans hidden"><span class="lab"><i class="fa-solid fa-circle-check"></i> الإجابة:</span> ${e.a}</div>
+  <button class="show" type="button" data-id="ex${i}"><i class="fa-solid fa-eye"></i> <span>عرض الإجابة</span></button>
+ </article>`;
+}
+
+function renderUnit(u){
+ $('crumbU').textContent='الوحدة الأولى';
+ $('uTitle').innerHTML=`الوحدة الأولى: ${u.t}<small>${u.en}</small>`;
+ $('uQuote').innerHTML=`<i class="fa-solid fa-quote-right"></i>${u.q}`;
+ const L=L1;
+ const tiles=[
+  ['sGoals','fa-bullseye','#3E3A8E','الأهداف والمعايير',AR(L.goals.length)+' أهداف'],
+  ['sDefs','fa-book-open','#9B2335','التعاريف',AR(L.defs.length)+' مصطلحات'],
+  ['sLaws','fa-square-root-variable','#c77d00','القوانين','٤ علاقات'],
+  ['sEx','fa-lightbulb','#5a2a5e','أمثلة محلولة',AR(L.examples.length)+' أمثلة'],
+  ['sTr','fa-pen-ruler','#1e7d8c','تمارين متدرجة',AR(L.ex.length)+' تمرينًا'],
+  ['sMin','fa-file-signature','#C0392B','أسئلة وزارية',AR(L.mins.length)+' أسئلة']
+ ];
+ $('unitBody').innerHTML=`
+ <div class="lessons" role="tablist">
+  <button class="lchip on" type="button">الدرس ١: تمثيل مجال الجاذبية وقانون نيوتن</button>
+  <button class="lchip" type="button" disabled>الدرس ٢: شدة مجال الجاذبية <small>(قريبًا)</small></button>
+  <button class="lchip" type="button" disabled>الدرس ٣: جهد الجاذبية <small>(قريبًا)</small></button>
+  <button class="lchip" type="button" disabled>الدرس ٤: المدارات <small>(قريبًا)</small></button>
+ </div>
+ <h2 class="ltitle">${L.title}</h2>
+ <div class="progress"><i class="fa-solid fa-chart-simple" style="color:var(--mar)"></i><span class="small" id="progT"></span><div class="bar"><span id="progB"></span></div></div>
+ <nav class="icons" aria-label="أقسام الدرس">${tiles.map(t=>`<button class="icon" type="button" data-go="${t[0]}"><i class="fa-solid ${t[1]}" style="background:${t[2]}"></i>${t[3]}<span class="cnt">${t[4]}</span></button>`).join('')}</nav>
+
+ <section class="sec" id="sGoals"><div class="sh"><i class="fa-solid fa-bullseye" style="background:#3E3A8E"></i><h2>أهداف التعلم ومعايير النجاح</h2></div>
+  ${L.goals.map(g=>`<div class="box goal"><h4><span class="code ltr">${g.c}</span> هدف التعلم</h4><div>${g.g}</div><h4 style="margin-top:8px">معايير النجاح</h4><ul>${g.s.map(s=>`<li>${s}</li>`).join('')}</ul></div>`).join('')}
+ </section>
+
+ <section class="sec" id="sDefs"><div class="sh"><i class="fa-solid fa-book-open" style="background:#9B2335"></i><div><h2>المصطلحات العلمية والتعاريف</h2><div class="sub">احفظ التعريف بنصّه كما ورد في كتاب الطالب.</div></div></div>
+  <div class="defs">${L.defs.map(d=>`<div class="def"><div class="dh"><h3>${d.t}</h3><span>${d.en}</span></div><div class="db">${d.d}${d.fig?FIG[d.fig]:''}</div></div>`).join('')}</div>
+  <div class="note"><b><i class="fa-solid fa-thumbtack"></i> ملاحظة أ. أزهر:</b> خطوط المجال لا تتقاطع أبدًا، وأسهمها تتجه دائمًا نحو الكتلة؛ لأن الجاذبية قوة تجاذب فقط. وعند رسم مجال الأرض في الاختبار يجب أن تكون الخطوط شعاعية متجهة نحو المركز، ومتباعدة كلما ابتعدنا عن السطح.</div>
+ </section>
+
+ <section class="sec" id="sLaws"><div class="sh"><i class="fa-solid fa-square-root-variable" style="background:#c77d00"></i><h2>القوانين والعلاقات</h2></div>
+  <div class="law"><div><h3>قانون نيوتن للجاذبية</h3><div class="eq">\\[F=\\frac{G\\,m_1m_2}{r^2}\\]</div></div>
+   <table><thead><tr><th>الرمز</th><th>الكمية</th><th>الوحدة</th></tr></thead><tbody>
+   <tr><td>\\(F\\)</td><td>قوة الجاذبية المتبادلة</td><td class="ltr">N</td></tr>
+   <tr><td>\\(G\\)</td><td>ثابت الجذب العام \\(6.67\\times10^{-11}\\)</td><td class="ltr">N m² kg⁻²</td></tr>
+   <tr><td>\\(m_1,\\ m_2\\)</td><td>كتلتا الجسمين</td><td class="ltr">kg</td></tr>
+   <tr><td>\\(r\\)</td><td>المسافة بين مركزي الجسمين</td><td class="ltr">m</td></tr></tbody></table></div>
+  <div class="rels">
+   <div class="rel"><b>القوة وحاصل ضرب الكتلتين</b>\\(F\\propto m_1m_2\\)<div class="small">تناسب طردي</div></div>
+   <div class="rel"><b>القوة والمسافة بين المركزين</b>\\(F\\propto\\dfrac{1}{r^2}\\)<div class="small">قانون التربيع العكسي</div></div>
+   <div class="rel"><b>مسائل النسبة</b>\\(\\dfrac{F_2}{F_1}=\\dfrac{m_1'm_2'}{m_1m_2}\\left(\\dfrac{r_1}{r_2}\\right)^2\\)</div>
+   <div class="rel"><b>إعادة ترتيب المعادلة</b>\\(r=\\sqrt{\\dfrac{Gm_1m_2}{F}}\\) &nbsp; \\(m_2=\\dfrac{Fr^2}{Gm_1}\\)</div>
+  </div>
+  <div class="note"><b><i class="fa-solid fa-thumbtack"></i> ملاحظة أ. أزهر:</b> إذا كان الجسم على ارتفاع \\(h\\) فوق سطح كوكب نصف قطره \\(R\\) فإن \\(r=R+h\\). ومضاعفة المسافة مرتين تجعل القوة ربع قيمتها، ومضاعفتها ثلاث مرات تجعلها تُسع قيمتها.</div>
+ </section>
+
+ <section class="sec" id="sEx"><div class="sh"><i class="fa-solid fa-lightbulb" style="background:#5a2a5e"></i><h2>أمثلة محلولة</h2></div>
+  ${L.examples.map(x=>`<div class="example"><h3>${x.t}</h3><div>${x.q}</div>
+   <div class="sol"><div class="gv"><div><span class="lab">المعطيات:</span> ${x.given}</div><div><span class="lab">المطلوب:</span> ${x.req}</div></div>
+   <div style="margin-top:8px"><span class="lab">الحل:</span>${x.sol}</div>
+   <div class="note" style="margin:6px 0 0"><b>تذكّر:</b> ${x.tip}</div></div></div>`).join('')}
+ </section>
+
+ <section class="sec" id="sTr"><div class="sh"><i class="fa-solid fa-pen-ruler" style="background:#1e7d8c"></i><div><h2>تمارين متنوعة متدرجة الصعوبة</h2><div class="sub">حلّ التمرين في دفترك أولًا، ثم اضغط «عرض الإجابة» لتتحقق.</div></div></div>
+  <div class="filters" id="flt"><button class="fchip on" type="button" data-f="0">الكل</button><button class="fchip" type="button" data-f="1"><i class="fa-solid fa-seedling"></i> سهل</button><button class="fchip" type="button" data-f="2"><i class="fa-solid fa-fire"></i> متوسط</button><button class="fchip" type="button" data-f="3"><i class="fa-solid fa-mountain"></i> صعب</button></div>
+  <div class="exlist" id="exList">${L.ex.map(exHTML).join('')}</div>
+ </section>
+
+ <section class="sec" id="sMin"><div class="sh"><i class="fa-solid fa-file-signature" style="background:#C0392B"></i><div><h2>أسئلة الاختبارات الوزارية</h2><div class="sub">أسئلة حقيقية من اختبارات الدبلوم (الفصل الأول) مع نموذج الإجابة الرسمي.</div></div></div>
+  <div class="minis">${L.mins.map((m,i)=>`<article class="mq"><div class="mh"><b>سؤال وزاري (${AR(i+1)})</b><span class="src">(وزاري: ${m.src})</span><span class="tag">رقم السؤال في الاختبار: ${m.qn}</span><span class="lvl ${LV[m.l][1]}"><i class="fa-solid ${LV[m.l][2]}"></i>${LV[m.l][0]}</span></div>
+   <div class="mb"><div class="tag">النوع: ${m.type}</div><div class="scan"><img src="img/${m.img}.png" alt="نص السؤال الوزاري ${AR(i+1)}" loading="lazy"></div>
+   ${m.part?`<div class="part"><b>تنبيه:</b> ${m.part}</div>`:''}
+   <div class="ans hidden"><span class="lab"><i class="fa-solid fa-stamp"></i> نموذج الإجابة الرسمي:</span><div class="scan" style="margin-top:6px"><img src="img/${m.ans}.png" alt="نموذج إجابة السؤال ${AR(i+1)}" loading="lazy"></div></div>
+   <button class="show" type="button" data-id="m${i}"><i class="fa-solid fa-eye"></i> <span>عرض الإجابة</span></button></div></article>`).join('')}</div>
+ </section>`;
+ math($('unitBody'));
+ updProg();
+}
+function updProg(){const tot=L1.ex.length+L1.mins.length,n=[...seen].filter(x=>/^(ex|m)\d+$/.test(x)).length;if(!$('progT'))return;$('progT').textContent=`تقدّمك: راجعت ${AR(n)} من ${AR(tot)} سؤالًا`;$('progB').style.width=(100*n/tot)+'%'}
+
+$('unitBody').addEventListener('click',e=>{
+ const go=e.target.closest('[data-go]');if(go){$(go.dataset.go).scrollIntoView();return}
+ const f=e.target.closest('[data-f]');if(f){const v=+f.dataset.f;document.querySelectorAll('#flt .fchip').forEach(c=>c.classList.toggle('on',c===f));document.querySelectorAll('#exList .exc').forEach(c=>c.classList.toggle('hidden',v&&+c.dataset.l!==v));return}
+ const b=e.target.closest('.show');if(b){
+  const card=b.parentElement,a=card.querySelector('.ans'),open=a.classList.toggle('hidden')===false;
+  b.classList.toggle('open',open);b.querySelector('span').textContent=open?'إخفاء الإجابة':'عرض الإجابة';b.querySelector('i').className='fa-solid '+(open?'fa-eye-slash':'fa-eye');
+  const art=b.closest('.exc');if(art)art.querySelectorAll('.opts li').forEach(li=>li.classList.toggle('ok',open&&li.dataset.k==='1'));
+  if(open){seen.add(b.dataset.id);store.set('phy12.seen',[...seen]);updProg()}
+ }
+});
+
+/* ===================== LOGIN + DB ===================== */
+const fbP=new Promise(r=>{if(window.FB!==undefined)r(window.FB);else addEventListener('fb-ready',()=>r(window.FB),{once:true})});
+async function register(){const fb=await fbP;if(!fb||!me)return;try{await fb.register(me)}catch(e){}}
+$('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('inName').value.trim().replace(/\s+/g,' '),cls=$('inCls').value;
+ if(name.length<3||!/[\u0600-\u06FFa-zA-Z]/.test(name)){$('err').textContent='اكتب اسمك من فضلك (ثلاثة أحرف على الأقل).';return}
+ if(!cls){$('err').textContent='اختر صفك.';return}
+ $('err').textContent='';
+ const id=(me&&me.id)||('s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+ me={id,name,cls,first:(me&&me.first)||new Date().toISOString()};store.set('phy12.student',me);
+ register();location.hash='units';route();
+});
+$('logout').addEventListener('click',()=>{me=null;try{localStorage.removeItem('phy12.student')}catch(e){}location.hash='';route()});
+$('backUnits').addEventListener('click',()=>location.hash='units');
+$('backUnits2').addEventListener('click',()=>location.hash=me?'units':'');
+$('toTeacher').addEventListener('click',()=>location.hash='teacher');
+
+let tUnsub=null,tRows=[],tWired=false;
+const msg=(h)=>`<div class="note" style="margin-top:20px">${h}</div>`;
+async function loadTeacher(){
+ const box=$('tBody');const fb=await fbP;
+ if(!fb){box.innerHTML=msg('<b>قاعدة البيانات غير مهيأة بعد.</b> أضف إعدادات Firebase في الملف firebase-config.js.');return}
+ if(tWired)return;tWired=true;
+ fb.onAuth(u=>{
+  if(tUnsub){tUnsub();tUnsub=null}
+  if(!u){tRows=[];box.innerHTML=`<div class="login" style="margin:24px 0;max-width:420px"><h2><i class="fa-solid fa-lock"></i> دخول المعلم</h2><div class="small">ادخل بحساب Google الخاص بالمعلم.</div><div class="err" id="tErr" role="alert"></div><button class="go" type="button" id="tGo"><i class="fa-brands fa-google"></i> الدخول بحساب Google</button></div>`;
+   $('tGo').addEventListener('click',async()=>{$('tErr').textContent='';try{await fb.login()}catch(er){$('tErr').textContent='تعذّر تسجيل الدخول، حاول مرة أخرى.'}});return}
+  box.innerHTML='<p class="small" style="margin-top:20px">جارٍ تحميل البيانات…</p>';
+  tUnsub=fb.watch(rows=>{tRows=rows;drawTeacher()},()=>{box.innerHTML=msg('<b><i class="fa-solid fa-lock"></i> هذا الحساب لا يملك صلاحية عرض المشتركين.</b> <button class="show" type="button" id="tOut2">تسجيل الخروج</button>');$('tOut2').addEventListener('click',()=>fb.logout())});
+ });
+}
+function drawTeacher(){
+ const box=$('tBody'),q=($('tq')?.value||'').trim();
+ const today=new Date().toDateString();
+ const act=tRows.filter(r=>r.last&&new Date(r.last).toDateString()===today).length;
+ const by={};tRows.forEach(r=>by[r.cls||'—']=(by[r.cls||'—']||0)+1);
+ const rows=tRows.filter(r=>!q||String(r.name).includes(q)||String(r.cls).includes(q));
+ const fmt=t=>t?new Date(t).toLocaleString('ar-OM',{dateStyle:'medium',timeStyle:'short'}):'';
+ if(!$('tq')){box.innerHTML=`<div class="tstats" id="tstats"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><input id="tq" class="tsearch" placeholder="ابحث باسم الطالب أو الصف"><button class="show" style="margin:0" type="button" id="copyN"><i class="fa-solid fa-copy"></i> <span>نسخ الأسماء</span></button><button class="show" style="margin:0;background:var(--mar)" type="button" id="tOut"><i class="fa-solid fa-right-from-bracket"></i> <span>خروج</span></button></div>
+  <div class="scroll"><table class="ttable stack"><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>أول دخول</th><th>آخر دخول</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+  $('tq').addEventListener('input',drawTeacher);
+  $('tOut').addEventListener('click',async()=>{(await fbP)?.logout()});
+  $('copyN').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tRows.map((r,i)=>`${i+1}. ${r.name} (${r.cls})`).join('\n'));$('copyN').querySelector('span').textContent='تم النسخ'}catch(e){$('copyN').querySelector('span').textContent='تعذّر النسخ'}});
+ }
+ $('tstats').innerHTML=`<div class="stat"><b>${AR(tRows.length)}</b>إجمالي المشتركين</div><div class="stat"><b>${AR(act)}</b>دخلوا اليوم</div><div class="stat"><b>${AR(Object.keys(by).length)}</b>عدد الصفوف</div>`;
+ $('tb').innerHTML=rows.length?rows.map((r,i)=>`<tr><td>${AR(i+1)}</td><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${esc(fmt(r.first))}</td><td>${esc(fmt(r.last))}</td></tr>`).join(''):'<tr><td colspan="5" class="small">لا يوجد مشتركون بعد.</td></tr>';
+}
+
+/* boot: wait for KaTeX before first render of unit */
+if(me)register();
+route();
+}
+</script>
+<script type="module" src="firebase.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
